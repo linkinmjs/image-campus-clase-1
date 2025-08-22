@@ -1,15 +1,20 @@
 extends CharacterBody2D
 
+@onready var polygon_2d: Polygon2D = $Polygon2D
+@onready var collision_polygon_2d: CollisionPolygon2D = $CollisionPolygon2D
+
 func _ready() -> void:
 	pass
 
 func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_pressed("left"):
-		scale.x = -abs(scale.x)
+		polygon_2d.scale.x = -abs(scale.x)
+		collision_polygon_2d.scale.x = -abs(scale.x)
 		velocity = Vector2(-100, 0)
 	elif Input.is_action_pressed("right"):
-		scale.x =  abs(scale.x)
+		polygon_2d.scale.x = abs(scale.x)
+		collision_polygon_2d.scale.x = abs(scale.x)
 		velocity = Vector2(100, 0)
 	else:
 		velocity = Vector2.ZERO
