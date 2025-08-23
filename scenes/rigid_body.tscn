@@ -1,6 +1,11 @@
-[gd_scene format=3 uid="uid://cuq7rh44urepi"]
+[gd_scene load_steps=2 format=3 uid="uid://cuq7rh44urepi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8eht1"]
+rough = true
+bounce = 2.0
 
 [node name="RigidBody2D" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_8eht1")
 
 [node name="Polygon2D" type="Polygon2D" parent="."]
 position = Vector2(-25, 5)
